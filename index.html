@@ -1,97 +1,65 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>coder-app-name</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    <title>Аутсорсинг персонала в Краснодаре от 260 ₽/час — вывод за 24 часа | СМЕНА ЮГ</title>
+    <meta
+      name="description"
+      content="Аутсорсинг и аренда персонала в Краснодаре: грузчики, комплектовщики, мерчандайзеры, рабочие на склад, производство и АПК. Официальный договор, замена сотрудника за 3 часа, бригадир на объекте. ☎ +7 (861) 205-32-10"
     />
-    <style>
-      /* 内联样式确保主题色立即生效，避免闪烁 */
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        width: 100%;
-        height: 100%;
-      }
-      html.light,
-      html.light body {
-        background-color: #ffffff !important;
-        color: #000000;
-      }
-      html.dark,
-      html.dark body {
-        background-color: #1a1a1a !important;
-        color: #ffffff;
-      }
-    </style>
-    <script>
-      // 在 React 加载前立即设置主题，避免闪烁
-      (function () {
-        const isInIframe = window.self !== window.top;
+    <meta
+      name="keywords"
+      content="аутсорсинг персонала Краснодар, аренда персонала, аутстаффинг, предоставление персонала, грузчики Краснодар, комплектовщики, мерчандайзеры, персонал для склада, рабочие на производство, линейный персонал"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="geo.region" content="RU-KDA" />
+    <meta name="geo.placename" content="Краснодар" />
 
-        function applyThemeToDOM(theme) {
-          document.documentElement.classList.remove("light", "dark");
-          document.documentElement.classList.add(theme);
-          document.documentElement.setAttribute("data-theme", theme);
-        }
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="Аутсорсинг персонала в Краснодаре — вывод за 24 часа | СМЕНА ЮГ" />
+    <meta
+      property="og:description"
+      content="Грузчики, комплектовщики, мерчандайзеры, рабочие на производство. От 260 ₽/час, официальный договор, замена за 3 часа."
+    />
+    <meta property="og:site_name" content="СМЕНА ЮГ" />
 
-        if (isInIframe) {
-          // 监听父窗口主动推送的主题消息
-          window.addEventListener("message", function (event) {
-            if (event.data && typeof event.data.theme === "string") {
-              const theme = event.data.theme;
-              if (theme === "light" || theme === "dark") {
-                applyThemeToDOM(theme);
-              }
-            }
-          });
-        } else {
-          // 非 iframe 环境，使用默认 light 主题
-          applyThemeToDOM("light");
-        }
-      })();
-    </script>
-      <script>
-      (function () {
-        if (window.self === window.top) return;
-        var reported = {};
-        window.addEventListener("error", function (event) {
-          // 资源加载失败的 error 事件没有 message，此处仅上报 JS 运行时错误
-          if (!event || !event.message) return;
-          var key =
-            event.message + "|" + (event.filename || "") + "|" + (event.lineno || 0);
-          if (reported[key]) return; // 相同错误只上报一次，避免渲染循环刷屏
-          reported[key] = true;
-          try {
-            window.parent.postMessage(
-              {
-                type: "sandbox-runtime-error",
-                payload: {
-                  message: String(event.message).slice(0, 500),
-                  filename: event.filename || "",
-                  lineno: event.lineno || 0,
-                  colno: event.colno || 0,
-                  stack:
-                    event.error && event.error.stack
-                      ? String(event.error.stack).slice(0, 2000)
-                      : ""
-                }
-              },
-              "*"
-            );
-          } catch (e) {
-            /* 上报失败不影响页面运行 */
-          }
-        });
-      })();
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800;900&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230C1216'/%3E%3Crect x='5' y='5' width='10' height='10' fill='%23FFC42E'/%3E%3Crect x='17' y='5' width='10' height='10' fill='%231F7A5B'/%3E%3Crect x='5' y='17' width='10' height='10' fill='%231F7A5B'/%3E%3Crect x='17' y='17' width='10' height='10' fill='%23FFC42E'/%3E%3C/svg%3E"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "EmploymentAgency",
+        "name": "СМЕНА ЮГ — аутсорсинг персонала",
+        "description": "Агентство аутсорсинга и аутстаффинга персонала в Краснодаре: грузчики, комплектовщики, мерчандайзеры, рабочие на склад и производство.",
+        "telephone": "+7 861 205-32-10",
+        "email": "zayavka@smena-yug.ru",
+        "priceRange": "260-450 RUB/час",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "ул. Красная, 176, офис 412",
+          "addressLocality": "Краснодар",
+          "addressRegion": "Краснодарский край",
+          "postalCode": "350020",
+          "addressCountry": "RU"
+        },
+        "areaServed": { "@type": "City", "name": "Краснодар" },
+        "openingHours": "Mo-Su 08:00-22:00"
+      }
     </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0c1216;
+  --color-ink2: #121a20;
+  --color-ink3: #1a252d;
+  --color-paper: #f2f4ef;
+  --color-paper2: #e6eae0;
+  --color-signal: #ffc42e;
+  --color-signal2: #ffd65c;
+  --color-moss: #175943;
+  --color-moss2: #1f7a5b;
+  --color-rust: #c2542e;
+
+  --font-display: "Unbounded", "Golos Text", sans-serif;
+  --font-body: "Golos Text", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: var(--color-ink);
+}
+
+/* ---------- scroll reveal ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-reveal].is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- line-mask reveal for display headings ---------- */
+.mask-line {
+  display: block;
+  overflow: hidden;
+}
+.mask-line > span {
+  display: block;
+  transform: translateY(112%);
+  animation: line-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes line-up {
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* ---------- marquee ticker ---------- */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-track {
+  display: inline-flex;
+  animation: marquee 30s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- blinking cursor / status dot ---------- */
+@keyframes blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+.blink {
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(31, 122, 91, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(31, 122, 91, 0); }
+}
+.pulse-dot {
+  animation: pulse-dot 2s ease-out infinite;
+}
+
+/* ---------- board row entrance ---------- */
+@keyframes row-in {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.row-in {
+  animation: row-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes stamp-in {
+  0% { opacity: 0; transform: scale(1.6) rotate(-6deg); }
+  60% { opacity: 1; transform: scale(0.94) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+.stamp-in {
+  animation: stamp-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------- ambient scanline on board ---------- */
+@keyframes scan {
+  0% { top: -8%; }
+  100% { top: 108%; }
+}
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 196, 46, 0.06), transparent);
+  animation: scan 5s linear infinite;
+  pointer-events: none;
+}
+
+/* ---------- textures ---------- */
+.noise::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.grid-dark {
+  background-image:
+    linear-gradient(rgba(242, 244, 239, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 244, 239, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.grid-light {
+  background-image:
+    linear-gradient(rgba(12, 18, 22, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(12, 18, 22, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.hazard {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-signal) 0 14px,
+    var(--color-ink) 14px 28px
+  );
+}
+
+/* ---------- hard-shadow signature ---------- */
+.hs {
+  box-shadow: 6px 6px 0 rgba(12, 18, 22, 0.9);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hs:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 10px 10px 0 rgba(12, 18, 22, 0.9);
+}
+.hs-light {
+  box-shadow: 6px 6px 0 rgba(255, 196, 46, 0.9);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hs-light:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 10px 10px 0 rgba(255, 196, 46, 0.9);
+}
+
+/* ---------- range input ---------- */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(242, 244, 239, 0.18);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  background: var(--color-signal);
+  border: 3px solid var(--color-ink);
+  cursor: grab;
+  transition: transform 0.15s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15) rotate(45deg);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  background: var(--color-signal);
+  border: 3px solid var(--color-ink);
+  cursor: grab;
+}
+
+/* ---------- accordion ---------- */
+.acc-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.acc-body.open {
+  grid-template-rows: 1fr;
+}
+.acc-body > div {
+  overflow: hidden;
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .mask-line > span {
+    transform: none;
+    animation: none;
+  }
+  .marquee-track,
+  .blink,
+  .pulse-dot,
+  .scanline,
+  .row-in,
+  .stamp-in {
+    animation: none !important;
+  }
+  .hs,
+  .hs-light {
+    transition: none;
+  }
+}
